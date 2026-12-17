@@ -12,7 +12,8 @@ export const read_file_tool = tool(
         }
 
         try{
-            await fs.readFile(path, {encoding: 'utf-8'});
+            const content = await fs.readFile(path, {encoding: 'utf-8'});
+            return content;
         }catch(err : any){
             if (err.code === 'ENOENT') {
                 return `File not found: ${path}`;

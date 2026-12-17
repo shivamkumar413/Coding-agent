@@ -36,6 +36,8 @@ export function resolve_work_path(input_path: string) : string {
     let work_dir = get_workspace_dir();
     mkdirSync(work_dir, { recursive: true });
 
+    // workspace_dir, input_path => 
+    // E:/ai_engineering/coding_agent/workspace/project1
     let candidate_path = path.resolve(work_dir, input_path);
     const relative_path = path.relative(work_dir, candidate_path);
     if (
